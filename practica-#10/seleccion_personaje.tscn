@@ -1,0 +1,98 @@
+[gd_scene load_steps=4 format=3 uid="uid://cvux8kelwvggt"]
+
+[ext_resource type="Script" uid="uid://rchsfps56ej" path="res://seleccion_personaje.gd" id="1_jxhxg"]
+[ext_resource type="Texture2D" uid="uid://dmqf85erh64tk" path="res://140womanfarmer2_100962.png" id="2_aoipj"]
+[ext_resource type="Texture2D" uid="uid://cv62jou30drg1" path="res://138manfarmer2_100718.png" id="3_ja68q"]
+
+[node name="SeleccionPersonaje" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jxhxg")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -176.0
+offset_right = -38.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Elige tu Personaje"
+
+[node name="Femenino" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 200.0
+offset_top = 200.0
+offset_right = 500.0
+offset_bottom = 600.0
+
+[node name="TextureRect" type="TextureRect" parent="Femenino"]
+layout_mode = 0
+offset_left = 25.0
+offset_right = 75.0
+offset_bottom = 50.0
+texture = ExtResource("2_aoipj")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="Femenino/TextureRect"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 250.0
+offset_right = 87.0
+offset_bottom = 273.0
+rotation = 0.034086764
+text = "Femenino"
+
+[node name="Button" type="Button" parent="Femenino/TextureRect/Label"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 61.0
+offset_bottom = 81.0
+rotation = -0.0483768
+text = "Elegir
+"
+
+[node name="Masculino" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 600.0
+offset_top = 200.0
+offset_right = 900.0
+offset_bottom = 600.0
+
+[node name="TextureRect" type="TextureRect" parent="Masculino"]
+layout_mode = 0
+offset_left = 25.0
+offset_right = 75.0
+offset_bottom = 50.0
+texture = ExtResource("3_ja68q")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="Masculino/TextureRect"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 260.0
+offset_right = 89.0
+offset_bottom = 283.0
+rotation = 0.034086764
+text = "Masculino"
+
+[node name="Button" type="Button" parent="Masculino/TextureRect/Label"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 61.0
+offset_bottom = 81.0
+rotation = -0.0483768
+text = "Elegir
+"
+
+[connection signal="pressed" from="Femenino/TextureRect/Label/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Masculino/TextureRect/Label/Button" to="." method="_on_button_pressed"]
